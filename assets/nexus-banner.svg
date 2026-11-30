@@ -1,0 +1,388 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200"
+     height="380"
+     viewBox="0 0 1200 380"
+     role="img"
+     aria-labelledby="title description">
+
+  <title id="title">NEXUS AI</title>
+  <desc id="description">
+    Animated pixel art banner for NEXUS AI,
+    a local-first artificial intelligence assistant.
+  </desc>
+
+  <!-- =====================================
+       NEXUS AI // GRAPHICS ENGINE
+       ===================================== -->
+
+  <defs>
+
+    <radialGradient id="background">
+      <stop offset="0%" stop-color="#10383F"/>
+      <stop offset="60%" stop-color="#081722"/>
+      <stop offset="100%" stop-color="#03070D"/>
+    </radialGradient>
+
+    <linearGradient id="neon">
+      <stop offset="0%" stop-color="#00A8FF"/>
+      <stop offset="50%" stop-color="#62F5E3"/>
+      <stop offset="100%" stop-color="#00FFD5"/>
+    </linearGradient>
+
+    <pattern id="grid"
+             width="24"
+             height="24"
+             patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24"
+            fill="none"
+            stroke="#163542"
+            stroke-width="0.7"/>
+    </pattern>
+
+    <pattern id="pixels"
+             width="12"
+             height="12"
+             patternUnits="userSpaceOnUse">
+      <rect width="3"
+            height="3"
+            fill="#62F5E3"
+            opacity="0.08"/>
+    </pattern>
+
+    <filter id="glow"
+            x="-50%" y="-50%"
+            width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"
+                      result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+
+  <!-- BACKGROUND -->
+
+  <rect width="1200"
+        height="380"
+        fill="url(#background)"/>
+
+  <rect width="1200"
+        height="380"
+        fill="url(#grid)"/>
+
+  <rect width="1200"
+        height="380"
+        fill="url(#pixels)"/>
+
+  <!-- HUD FRAME -->
+
+  <g fill="none"
+     stroke="#62F5E3"
+     stroke-width="3">
+
+    <path d="M25 90V25H160"/>
+    <path d="M1040 25H1175V90"/>
+    <path d="M25 290V355H160"/>
+    <path d="M1040 355H1175V290"/>
+
+  </g>
+
+  <!-- DIGITAL CIRCUITS -->
+
+  <g fill="none"
+     stroke="#24616C"
+     stroke-width="2">
+
+    <path d="M25 120H140L180 160H300"/>
+    <path d="M25 260H140L180 220H300"/>
+    <path d="M1175 120H1060L1020 160H900"/>
+    <path d="M1175 260H1060L1020 220H900"/>
+
+  </g>
+
+  <!-- PIXEL PARTICLES -->
+
+  <g fill="#62F5E3">
+
+    <rect x="100" y="80" width="8" height="8">
+      <animate attributeName="opacity"
+               values="0.1;1;0.1"
+               dur="2s"
+               repeatCount="indefinite"/>
+    </rect>
+
+    <rect x="220" y="100" width="5" height="5">
+      <animate attributeName="opacity"
+               values="1;0.1;1"
+               dur="3s"
+               repeatCount="indefinite"/>
+    </rect>
+
+    <rect x="300" y="290" width="7" height="7">
+      <animate attributeName="opacity"
+               values="0.1;1;0.1"
+               dur="2.5s"
+               repeatCount="indefinite"/>
+    </rect>
+
+    <rect x="950" y="85" width="8" height="8">
+      <animate attributeName="opacity"
+               values="1;0.1;1"
+               dur="1.8s"
+               repeatCount="indefinite"/>
+    </rect>
+
+    <rect x="1080" y="270" width="6" height="6">
+      <animate attributeName="opacity"
+               values="0.1;1;0.1"
+               dur="3.2s"
+               repeatCount="indefinite"/>
+    </rect>
+
+    <rect x="170" y="310" width="6" height="6">
+      <animate attributeName="opacity"
+               values="1;0.1;1"
+               dur="2.2s"
+               repeatCount="indefinite"/>
+    </rect>
+
+    <rect x="850" y="300" width="5" height="5">
+      <animate attributeName="opacity"
+               values="0.1;1;0.1"
+               dur="1.6s"
+               repeatCount="indefinite"/>
+    </rect>
+
+  </g>
+
+  <!-- MOVING DATA PIXELS -->
+
+  <g fill="#62F5E3" filter="url(#glow)">
+
+    <rect width="6" height="6">
+      <animateMotion
+        path="M25 120H140L180 160H300"
+        dur="4s"
+        repeatCount="indefinite"/>
+    </rect>
+
+    <rect width="6" height="6">
+      <animateMotion
+        path="M1175 260H1060L1020 220H900"
+        dur="5s"
+        repeatCount="indefinite"/>
+    </rect>
+
+  </g>
+
+  <!-- NEURAL CORE -->
+
+  <g transform="translate(600 85)">
+
+    <circle r="52"
+            fill="none"
+            stroke="#163F4C"
+            stroke-width="2"/>
+
+    <circle r="47"
+            fill="none"
+            stroke="#62F5E3"
+            stroke-width="2"
+            stroke-dasharray="15 8"
+            filter="url(#glow)">
+
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        from="0"
+        to="360"
+        dur="15s"
+        repeatCount="indefinite"/>
+
+    </circle>
+
+    <circle r="37"
+            fill="none"
+            stroke="#00A8FF"
+            stroke-width="2"
+            stroke-dasharray="4 7">
+
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        from="360"
+        to="0"
+        dur="10s"
+        repeatCount="indefinite"/>
+
+    </circle>
+
+    <circle r="28"
+            fill="#103D46"
+            stroke="#62F5E3">
+
+      <animate attributeName="opacity"
+               values="0.5;1;0.5"
+               dur="3s"
+               repeatCount="indefinite"/>
+
+    </circle>
+
+    <!-- PIXEL N LOGOTYPE -->
+
+    <path d="M-15 18V-18H-8L10 8V-18H17V18H10L-8 -8V18Z"
+          fill="#62F5E3"
+          filter="url(#glow)"/>
+
+  </g>
+
+  <!-- MAIN TITLE -->
+
+  <text x="600"
+        y="205"
+        text-anchor="middle"
+        font-family="Consolas, Courier New, monospace"
+        font-size="80"
+        font-weight="bold"
+        letter-spacing="14"
+        fill="url(#neon)"
+        filter="url(#glow)">
+    NEXUS AI
+  </text>
+
+  <!-- SUBTITLE -->
+
+  <text x="600"
+        y="242"
+        text-anchor="middle"
+        font-family="monospace"
+        font-size="17"
+        letter-spacing="5"
+        fill="#B7DCE3">
+    NEURAL INTELLIGENCE SYSTEM
+  </text>
+
+  <!-- SYSTEM MESSAGE -->
+
+  <text x="600"
+        y="270"
+        text-anchor="middle"
+        font-family="monospace"
+        font-size="12"
+        letter-spacing="2"
+        fill="#62F5E3">
+    LOCAL FIRST // OPEN SOURCE // MIT
+  </text>
+
+  <!-- ANIMATED ENERGY BAR -->
+
+  <rect x="350"
+        y="295"
+        width="500"
+        height="12"
+        rx="2"
+        fill="#142C38"/>
+
+  <rect x="350"
+        y="295"
+        width="100"
+        height="12"
+        rx="2"
+        fill="url(#neon)"
+        filter="url(#glow)">
+
+    <animate attributeName="x"
+             values="350;750;350"
+             dur="5s"
+             repeatCount="indefinite"/>
+
+  </rect>
+
+  <!-- SEGMENTED PIXEL OVERLAY -->
+
+  <path d="M370 295V307 M390 295V307
+           M410 295V307 M430 295V307
+           M450 295V307 M470 295V307
+           M490 295V307 M510 295V307
+           M530 295V307 M550 295V307
+           M570 295V307 M590 295V307
+           M610 295V307 M630 295V307
+           M650 295V307 M670 295V307
+           M690 295V307 M710 295V307
+           M730 295V307 M750 295V307
+           M770 295V307 M790 295V307
+           M810 295V307 M830 295V307"
+        stroke="#081722"
+        stroke-width="3"/>
+
+  <!-- SYSTEM TELEMETRY LABELS -->
+
+  <g font-family="monospace"
+     font-size="12"
+     fill="#62F5E3">
+
+    <text x="45" y="48">
+      NEXUS CORE // AI
+    </text>
+
+    <text x="1155"
+          y="48"
+          text-anchor="end">
+      BUILD 1.0.0-RC.1
+    </text>
+
+    <text x="45" y="338">
+      LOCAL AI // OLLAMA
+    </text>
+
+    <text x="1155"
+          y="338"
+          text-anchor="end">
+      MIT // OPEN SOURCE
+    </text>
+
+    <text x="600"
+          y="342"
+          text-anchor="middle"
+          letter-spacing="3">
+      YOUR INTELLIGENCE. YOUR CONTROL.
+    </text>
+
+  </g>
+
+  <!-- STATUS PIXEL -->
+
+  <rect x="45"
+        y="65"
+        width="8"
+        height="8"
+        fill="#00FFD5">
+
+    <animate attributeName="opacity"
+             values="1;0.2;1"
+             dur="1.5s"
+             repeatCount="indefinite"/>
+
+  </rect>
+
+  <!-- DIGITAL SCANLINE -->
+
+  <rect width="1200"
+        height="3"
+        fill="#62F5E3"
+        opacity="0.12">
+
+    <animate attributeName="y"
+             from="0"
+             to="380"
+             dur="7s"
+             repeatCount="indefinite"/>
+
+  </rect>
+
+</svg>
