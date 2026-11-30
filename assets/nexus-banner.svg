@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+  <title>NEXUS AI - Neural Intelligence System</title>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#14313d"/></pattern>
+    <linearGradient id="neon"><stop stop-color="#00a8ff"/><stop offset="1" stop-color="#62f5e3"/></linearGradient>
+  </defs>
+  <rect width="1200" height="340" fill="#050b14"/>
+  <rect width="1200" height="340" fill="url(#grid)"/>
+  <path d="M20 80V20H140 M1060 20H1180V80 M20 260V320H140 M1060 320H1180V260" fill="none" stroke="#62f5e3" stroke-width="3"/>
+  <g transform="translate(600 85)">
+    <circle r="52" fill="none" stroke="#245767" stroke-width="2"/>
+    <circle r="45" fill="none" stroke="#62f5e3" stroke-width="3" stroke-dasharray="12 8"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/></circle>
+    <circle r="30" fill="#123d46" stroke="#62f5e3"/>
+    <path d="M-15 18V-18H-7L9 5V-18H17V18H9L-7 -5V18Z" fill="#62f5e3"/>
+  </g>
+  <g fill="#62f5e3" shape-rendering="crispEdges">
+    <rect x="110" y="100" width="8" height="8"><animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/></rect>
+    <rect x="240" y="250" width="6" height="6"><animate attributeName="opacity" values="1;0.2;1" dur="4s" repeatCount="indefinite"/></rect>
+    <rect x="990" y="95" width="8" height="8"><animate attributeName="opacity" values="1;0.2;1" dur="3s" repeatCount="indefinite"/></rect>
+    <rect x="1080" y="245" width="6" height="6"><animate attributeName="opacity" values="0.2;1;0.2" dur="4s" repeatCount="indefinite"/></rect>
+  </g>
+  <g text-anchor="middle" font-family="monospace">
+    <text x="600" y="190" font-size="76" font-weight="bold" letter-spacing="10" fill="url(#neon)">NEXUS AI</text>
+    <text x="600" y="225" font-size="17" letter-spacing="4" fill="#b7dce3">NEURAL INTELLIGENCE SYSTEM</text>
+    <text x="600" y="252" font-size="13" fill="#62f5e3">LOCAL FIRST // OPEN SOURCE // MIT</text>
+  </g>
+  <rect x="350" y="274" width="500" height="8" fill="#17333f"/>
+  <rect x="350" y="274" width="100" height="8" fill="#62f5e3"><animate attributeName="x" values="350;750;350" dur="6s" repeatCount="indefinite"/></rect>
+  <g font-family="monospace" font-size="12" fill="#62f5e3"><text x="40" y="310">NEXUS CORE // OLLAMA</text><text x="1160" y="310" text-anchor="end">BUILD 1.0.0-RC.1</text></g>
+</svg>
