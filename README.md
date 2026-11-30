@@ -1,8 +1,13 @@
 
 <div align="center">
 
-<img src="assets/nexus-banner.png" width="100%" />
+  <img
+    src="assets/nexus-banner.svg"
+    alt="NEXUS AI — Animated Neural Intelligence System"
+    width="100%"
+  />
 
+</div>
 # ◈ N E X U S  AI
 
 ### NEXT-GENERATION EXTENSIBLE UNIFIED SMART ASSISTANT
