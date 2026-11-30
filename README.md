@@ -1,153 +1,606 @@
-<div align="center">
-<img src="assets/nexus-banner.png" alt="NEXUS AI pixel technology banner" width="100%" />
 
-# NEXUS AI // VISION
+<div align="center">
+
+<img src="assets/nexus-banner.png" alt="NEXUS AI — Neural Intelligence System" width="100%" />
+
+# ◈ N E X U S  AI
+
+### NEXT-GENERATION EXTENSIBLE UNIFIED SMART ASSISTANT
 
 **Your intelligence. Your control. Your future.**
 
-![Version](https://img.shields.io/badge/VISION-1.0.0--rc.1-62f5e3?style=for-the-badge)
-![React](https://img.shields.io/badge/React-19-087ea4?style=for-the-badge&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=for-the-badge&logo=typescript)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi)
-![Ollama](https://img.shields.io/badge/Ollama-Local_AI-111827?style=for-the-badge)
+![Version](https://img.shields.io/badge/VERSION-1.0.0--rc.1-62f5e3?style=for-the-badge)
+[![License](https://img.shields.io/badge/LICENSE-MIT-62f5e3?style=for-the-badge)](LICENSE)
+![Status](https://img.shields.io/badge/STATUS-RELEASE_CANDIDATE-orange?style=for-the-badge)
 
-` ░▒▓ NEURAL INTERFACE / BUILD RC1 ▓▒░ `
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-LOCAL_AI-111827?style=for-the-badge)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-[Arquitectura](#arquitectura) · [Instalación](#instalación) · [API](#api) · [Calidad](#calidad) · [Seguridad](#seguridad)
-</div>
-
-## Visión
-
-**Release candidate 1.0.0-rc.1:** entrega consolidada para uso local, no versión estable certificada.
-
-Asistente conversacional local con interfaz futurista, partículas de píxeles sensibles al cursor, núcleo animado, selección de modelos instalados y sesiones persistentes en el navegador. No requiere una API comercial para modelos locales.
-
-| Módulo | Estado |
-|---|---|
-| Genesis / API | Implementado; pruebas con proveedor simulado |
-| Vision / React UI | Código implementado; compilación pendiente de verificar |
-| Pixel Engine / Canvas | Código implementado |
-| Neural Chat / Ollama | Integración implementada; inferencia real pendiente de verificar |
-| Memory / sesiones locales | Código implementado; no es memoria semántica |
-| Voice / Agents / Guardian | Planificado |
-
-## Arquitectura
-
-```mermaid
-flowchart LR
-    U[Operador] --> R[React + TypeScript]
-    R --> C[Canvas + CSS]
-    R --> L[LocalStorage]
-    R -->|Proxy Vite| F[FastAPI]
-    F -->|HTTP| O[Ollama]
-    O --> M[Modelo local]
+```text
+░▒▓████████████████████████████████▓▒░
+       N E X U S  / /  V I S I O N
+       NEURAL INTELLIGENCE SYSTEM
+       BUILD 1.0.0-RC.1
+░▒▓████████████████████████████████▓▒░
 ```
 
-## Instalación
+[Visión](#-visión) •
+[Características](#-características) •
+[Arquitectura](#-arquitectura) •
+[Instalación](#-instalación) •
+[API](#-api) •
+[Licencia](#-licencia)
 
-Requisitos: Python 3.12, Node.js 22, npm, Git y [Ollama](https://ollama.com/download). La RAM necesaria depende del modelo. Se requiere Internet para descargar dependencias y modelos.
+</div>
 
-### 1. Motor IA
+---
 
-```sh
+## ◈ Visión
+
+**NEXUS AI** es un asistente de inteligencia artificial de código abierto diseñado bajo una filosofía Local First.
+
+Combina modelos de lenguaje ejecutados mediante Ollama, una arquitectura modular y una interfaz neuronal futurista con animaciones interactivas de píxeles.
+
+### Problema que resuelve
+
+Reduce la dependencia de plataformas de inteligencia artificial alojadas en la nube mediante una alternativa conversacional local, extensible y personalizable.
+
+### Principios del proyecto
+
+- Inteligencia artificial local.
+- Control de los datos por parte del usuario.
+- Independencia de APIs comerciales.
+- Arquitectura modular.
+- Experimentación tecnológica.
+- Desarrollo de código abierto.
+
+> NEXUS AI 1.0.0-rc.1 es una versión candidata a lanzamiento. No representa todavía una versión estable certificada.
+
+---
+
+## ◈ Características
+
+| Módulo | Descripción | Estado |
+|---|---|---|
+| NEXUS Core | Motor conversacional | Implementado |
+| NEXUS Vision | Interfaz React y TypeScript | Implementado |
+| Pixel Engine | Partículas interactivas mediante Canvas | Implementado |
+| Neural Interface | Núcleo visual animado | Implementado |
+| AI Engine | Integración con Ollama | Implementado |
+| Model Manager | Selección de modelos instalados | Implementado |
+| Memory Lite | Historial local de conversaciones | Implementado |
+| Data Export | Exportación de sesiones JSON | Implementado |
+| System Monitor | Indicadores de conexión | Implementado |
+| Voice Engine | Reconocimiento y síntesis de voz | Planificado |
+| Autonomous Agents | Agentes con herramientas autorizadas | Planificado |
+| Guardian | Autenticación y auditoría | Planificado |
+
+La implementación del código no implica que todas las funcionalidades hayan superado pruebas integrales.
+
+---
+
+## ◈ Arquitectura
+
+NEXUS AI utiliza un backend modular y una interfaz web independiente.
+
+```mermaid
+flowchart TD
+    USER["USER / OPERATOR"]
+    UI["NEXUS VISION<br/>React + TypeScript"]
+    PIXEL["PIXEL ENGINE<br/>Canvas + CSS"]
+    MEMORY["MEMORY LITE<br/>LocalStorage"]
+    API["NEXUS CORE<br/>FastAPI"]
+    OLLAMA["AI ENGINE<br/>Ollama"]
+    MODEL["LOCAL LANGUAGE MODEL"]
+
+    USER --> UI
+    UI --> PIXEL
+    UI --> MEMORY
+    UI <-->|REST API| API
+    API <-->|HTTP| OLLAMA
+    OLLAMA <--> MODEL
+
+    classDef nexus fill:#081521,stroke:#62f5e3,color:#62f5e3
+    class USER,UI,PIXEL,MEMORY,API,OLLAMA,MODEL nexus
+```
+
+### Flujo conversacional
+
+```mermaid
+sequenceDiagram
+    participant U as Usuario
+    participant V as NEXUS Vision
+    participant C as NEXUS Core
+    participant O as Ollama
+
+    U->>V: Enviar mensaje
+    V->>C: POST /api/v1/chat
+    C->>O: Solicitud de inferencia
+    O-->>C: Respuesta del modelo
+    C-->>V: Respuesta JSON
+    V-->>U: Mostrar conversación
+```
+
+---
+
+## ◈ Technology Stack
+
+| Capa | Tecnología |
+|---|---|
+| Backend | Python + FastAPI |
+| Frontend | React + TypeScript |
+| Herramienta de compilación | Vite |
+| Interfaz visual | CSS3 |
+| Motor gráfico | HTML5 Canvas |
+| Inferencia | Ollama |
+| Modelo predeterminado | Llama 3.2 |
+| Historial local | LocalStorage |
+| Comunicación | REST API + JSON |
+| Pruebas | Pytest |
+| Integración continua | GitHub Actions |
+| Versionamiento | Git |
+| Licencia | MIT |
+
+---
+
+## ◈ Estructura del proyecto
+
+```text
+NEXUS-AI/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── app/
+│   ├── __init__.py
+│   └── main.py
+│
+├── assets/
+│   └── nexus-banner.png
+│
+├── frontend/
+│   ├── src/
+│   │   ├── main.tsx
+│   │   └── style.css
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+│
+├── tests/
+│   └── test_api.py
+│
+├── .env.example
+├── .gitignore
+├── CHANGELOG.md
+├── LICENSE
+├── SECURITY.md
+├── README.md
+├── requirements.txt
+├── start.ps1
+└── start.sh
+```
+
+---
+
+## ◈ Instalación
+
+### Requisitos
+
+- Python 3.12 recomendado.
+- Node.js 22 recomendado.
+- npm.
+- Git.
+- Ollama.
+- Memoria RAM suficiente para el modelo seleccionado.
+- Conexión a Internet para descargar dependencias y modelos.
+
+### 01 — Clonar el repositorio
+
+```bash
+git clone https://github.com/AlexArlyVentura10/NEXUS-AI.git
+cd NEXUS-AI
+```
+
+### 02 — Preparar el motor de inteligencia artificial
+
+Instala Ollama desde su página oficial:
+
+https://ollama.com/download
+
+Descarga el modelo:
+
+```bash
 ollama pull llama3.2
 ollama list
 ```
 
-Si Ollama no está iniciado, ejecuta `ollama serve` en otra terminal.
+Si Ollama no se está ejecutando:
 
-### 2. Backend (desde la raíz)
+```bash
+ollama serve
+```
 
-Windows PowerShell:
+### 03 — Inicio rápido en Windows
+
+Desde PowerShell, en la raíz del proyecto:
+
+```powershell
+.\start.ps1
+```
+
+### 04 — Inicio rápido en Linux o macOS
+
+```bash
+bash start.sh
+```
+
+Una vez compilado el frontend e iniciado el servidor, accede a:
+
+http://127.0.0.1:8000
+
+---
+
+## ◈ Instalación manual
+
+### Backend — Windows
 
 ```powershell
 python -m venv .venv
+
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Linux/macOS:
+### Backend — Linux y macOS
 
-```sh
+```bash
 python3 -m venv .venv
+
 .venv/bin/python -m pip install -r requirements.txt
+
 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-### 3. Frontend (otra terminal)
+### Frontend
 
-```sh
+Abre una segunda terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Abre http://localhost:5173 (o la URL que indique Vite). Selecciona un modelo y envía un mensaje. Si no aparecen modelos, pulsa Actualizar conexión. La API interactiva está en http://127.0.0.1:8000/docs.
+### Servicios disponibles
 
-Configuración opcional: `OLLAMA_URL` y `OLLAMA_MODEL` son variables de entorno del proceso backend. `.env.example` es una referencia; no se carga automáticamente. El selector de la UI usa los modelos devueltos por Ollama.
+| Servicio | Dirección |
+|---|---|
+| Frontend de desarrollo | http://localhost:5173 |
+| Backend | http://127.0.0.1:8000 |
+| Swagger API | http://127.0.0.1:8000/docs |
+| Ollama | http://127.0.0.1:11434 |
+| Frontend compilado | http://127.0.0.1:8000 |
 
-## Ejecución unificada
+---
 
-Después de instalar las dependencias, ejecuta `npm run build` dentro de `frontend`, vuelve a la raíz e inicia Uvicorn. FastAPI servirá la interfaz compilada en http://127.0.0.1:8000/. También puedes usar los scripts `start.ps1` o `start.sh` desde la raíz.
+## ◈ Configuración
 
-El historial permite exportar cada conversación a JSON y solicita confirmación antes de eliminarla.
+El backend admite las siguientes variables de entorno:
 
-## API
+| Variable | Valor predeterminado |
+|---|---|
+| OLLAMA_URL | http://127.0.0.1:11434 |
+| OLLAMA_MODEL | llama3.2 |
 
-| Método | Ruta | Propósito |
-|---|---|---|
-| GET | `/health` | Estado de FastAPI |
-| GET | `/api/v1/models` | Modelos instalados en Ollama |
-| POST | `/api/v1/chat` | Respuesta conversacional |
+Ejemplo en PowerShell:
 
-```json
-{"message":"Hola NEXUS", "model":"llama3.2", "history":[]}
+```powershell
+$env:OLLAMA_URL = "http://127.0.0.1:11434"
+$env:OLLAMA_MODEL = "llama3.2"
 ```
 
-Respuesta: `{"reply":"..."}`. Historial opcional: hasta 40 mensajes con `role` (`user` o `assistant`) y `content`. Las respuestas no se transmiten por streaming. HTTP 422 indica validación; 502 indica fallo del proveedor.
+Ejemplo en Linux o macOS:
 
-## Calidad
+```bash
+export OLLAMA_URL=http://127.0.0.1:11434
+export OLLAMA_MODEL=llama3.2
+```
 
-```sh
-python -m pytest -q
+El archivo `.env.example` funciona como referencia de configuración. Su contenido no se carga automáticamente.
+
+---
+
+## ◈ API
+
+NEXUS Core proporciona una API REST para interactuar con los servicios de inteligencia artificial.
+
+### Endpoints disponibles
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | /health | Estado del backend |
+| GET | /api/v1/models | Modelos disponibles en Ollama |
+| POST | /api/v1/chat | Generación de respuestas |
+| GET | /docs | Documentación interactiva |
+
+### Ejemplo de solicitud
+
+```json
+{
+  "message": "Hola NEXUS, explica la computación cuántica.",
+  "model": "llama3.2",
+  "history": []
+}
+```
+
+### Ejemplo ilustrativo de respuesta
+
+```json
+{
+  "reply": "La computación cuántica utiliza principios de la mecánica cuántica para procesar información."
+}
+```
+
+### Prueba mediante cURL
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Hola NEXUS","model":"llama3.2","history":[]}'
+```
+
+### Consideraciones técnicas
+
+- El historial admite hasta 40 mensajes.
+- Los roles admitidos son `user` y `assistant`.
+- Las respuestas se entregan sin streaming.
+- HTTP 422 indica errores de validación.
+- HTTP 502 indica problemas de comunicación o respuesta del proveedor Ollama.
+
+---
+
+## ◈ Neural System Matrix
+
+```text
+╔══════════════════════════════════════════╗
+║         NEXUS SYSTEM // RC.1             ║
+╠══════════════════════════════════════════╣
+║ CORE ENGINE      [████████] IMPLEMENTED  ║
+║ PIXEL ENGINE     [████████] IMPLEMENTED  ║
+║ LOCAL AI         [████████] IMPLEMENTED  ║
+║ MEMORY LITE      [████████] IMPLEMENTED  ║
+║ GRAPHICAL UI     [████████] IMPLEMENTED  ║
+║ SEMANTIC MEMORY  [░░░░░░░░] PLANNED      ║
+║ VOICE ENGINE     [░░░░░░░░] PLANNED      ║
+║ AI AGENTS        [░░░░░░░░] PLANNED      ║
+║ GUARDIAN         [░░░░░░░░] PLANNED      ║
+╚══════════════════════════════════════════╝
+```
+
+La matriz representa el estado de implementación, no porcentajes de rendimiento ni certificaciones de calidad.
+
+---
+
+## ◈ Compilación
+
+Para generar una versión compilada del frontend:
+
+```bash
 cd frontend
 npm install
 npm run build
 ```
 
-Seis pruebas backend superadas en el entorno de entrega, con Ollama simulado. La instalación npm falló por DNS del entorno; no se verificaron compilación, navegador ni inferencia real. GitHub Actions ejecutará pruebas y compilación al publicar. No se incluye lockfile: genera y confirma `frontend/package-lock.json` tras instalar y cambia CI a `npm ci` para reproducibilidad.
+Después, regresa a la raíz e inicia FastAPI utilizando el entorno virtual.
 
-## Seguridad
+El backend servirá los archivos compilados de `frontend/dist` cuando estén disponibles.
 
-Uso local exclusivamente: no exponer a Internet ni a redes no confiables. No hay autenticación, cifrado del historial ni límites de frecuencia. El historial se guarda en localStorage y puede borrarse por sesión o limpiando datos del sitio. La privacidad depende del servidor Ollama y del modelo elegidos; usa modelos locales si deseas inferencia local. No introduzcas secretos en conversaciones. No se ejecutan comandos generados por el modelo.
+---
 
-## Roadmap
+## ◈ Calidad y pruebas
 
-- [x] Genesis: API base
-- [x] Vision: código de interfaz y conexión
-- [ ] Validación integral de Vision
-- [ ] Memory: almacenamiento y búsqueda semántica
-- [ ] Voice: entrada y salida de audio
-- [ ] Agents: herramientas con autorización
-- [ ] Guardian: autenticación y auditoría
+Ejecuta las pruebas del backend:
 
-## Publicación y contribuciones
-
-Crea un repositorio vacío en GitHub y ejecuta desde la raíz:
-
-```sh
-git init
-git add .
-git commit -m "feat: launch NEXUS AI Vision 1.0.0-rc.1"
-git branch -M main
-git remote add origin https://github.com/TU-USUARIO/nexus-ai.git
-git push -u origin main
+```bash
+python -m pytest -q
 ```
 
-Para contribuir, crea una rama, ejecuta pruebas y abre un pull request con descripción y evidencia de validación. Licencia MIT propuesta, pendiente de aprobación del titular; no se incluye licencia definitiva ni se conceden permisos de reutilización explícitos en esta entrega.
+Verifica también la compilación del frontend:
+
+```bash
+cd frontend
+npm run build
+```
+
+### Estado de validación
+
+- [x] Código fuente backend implementado.
+- [x] Seis pruebas iniciales del backend superadas con Ollama simulado.
+- [x] Código fuente frontend implementado.
+- [x] Configuración de GitHub Actions.
+- [x] Documentación técnica.
+- [x] Licencia MIT incorporada.
+- [ ] Compilación definitiva del frontend verificada.
+- [ ] Inferencia real con Ollama verificada.
+- [ ] Pruebas integrales en navegador.
+- [ ] Validación multiplataforma.
+- [ ] Publicación de versión estable.
+
+Para mejorar la reproducibilidad, se recomienda generar y versionar `frontend/package-lock.json` y utilizar `npm ci` en la integración continua.
+
+---
+
+## ◈ Seguridad y privacidad
+
+NEXUS AI está diseñado inicialmente para entornos locales.
+
+- No exponer el servidor directamente a Internet.
+- No almacenar contraseñas ni información confidencial en las conversaciones.
+- El historial utiliza LocalStorage y no está cifrado por la aplicación.
+- La privacidad depende del servidor y del modelo utilizado.
+- La versión actual no implementa autenticación ni límites de frecuencia.
+- El sistema no ejecuta automáticamente comandos generados por el modelo.
+
+Consulta [SECURITY.md](SECURITY.md) para obtener más información.
+
+---
+
+## ◈ Solución de problemas
+
+### Ollama no responde
+
+Comprueba que el servicio esté iniciado:
+
+```bash
+ollama list
+```
+
+### No aparecen modelos
+
+Instala un modelo compatible:
+
+```bash
+ollama pull llama3.2
+```
+
+Actualiza la conexión desde la interfaz.
+
+### El frontend no inicia
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Comprueba que Node.js y npm estén correctamente instalados.
+
+### Error HTTP 502
+
+Verifica la disponibilidad de Ollama, el modelo seleccionado y la configuración de `OLLAMA_URL`.
+
+---
+
+## ◈ Roadmap
+
+```mermaid
+flowchart LR
+    A["GENESIS"] --> B["VISION"]
+    B --> C["MEMORY"]
+    C --> D["VOICE"]
+    D --> E["AGENTS"]
+    E --> F["GUARDIAN"]
+    F --> G["STABLE RELEASE"]
+
+    classDef done fill:#123b3c,stroke:#62f5e3,color:#ffffff
+    classDef future fill:#111827,stroke:#64748b,color:#ffffff
+
+    class A,B done
+    class C,D,E,F,G future
+```
+
+| Fase | Objetivo | Estado |
+|---|---|---|
+| Genesis | Motor y API | Implementado |
+| Vision | Interfaz neuronal | Implementado |
+| Validation | Pruebas integrales | Pendiente |
+| Memory | Memoria semántica | Futuro |
+| Voice | Interacción por voz | Futuro |
+| Agents | Agentes inteligentes | Futuro |
+| Guardian | Seguridad avanzada | Futuro |
+| Stable | Lanzamiento estable | Futuro |
+
+---
+
+## ◈ Contribuciones
+
+Las contribuciones son bienvenidas.
+
+1. Realiza un fork del repositorio.
+2. Crea una rama de desarrollo.
+3. Implementa tus mejoras.
+4. Ejecuta las pruebas correspondientes.
+5. Envía un pull request con una descripción de los cambios.
+
+```bash
+git checkout -b feature/nueva-funcionalidad
+
+git add .
+
+git commit -m "feat: add new functionality"
+
+git push origin feature/nueva-funcionalidad
+```
+
+Para reportar errores o proponer mejoras:
+
+[GitHub Issues](https://github.com/AlexArlyVentura10/NEXUS-AI/issues)
+
+Para consultar el historial de versiones:
+
+[CHANGELOG.md](CHANGELOG.md)
+
+---
+
+## ◈ Autor
 
 <div align="center">
 
-` ░▒▓ NEXUS CORE // END OF TRANSMISSION ▓▒░ `
+### ALEX ARLY VENTURA PURIHUAMAN
+
+**NEXUS AI — Project Creator**
+
+Artificial Intelligence · Software Development · Open Source
+
+[![GitHub](https://img.shields.io/badge/GitHub-AlexArlyVentura10-181717?style=for-the-badge&logo=github)](https://github.com/AlexArlyVentura10)
+
+</div>
+
+---
+
+## ◈ Licencia
+
+NEXUS AI se distribuye bajo la **licencia MIT**.
+
+Copyright © 2026 Alex Arly Ventura Purihuaman.
+
+Se permite utilizar, modificar y distribuir el software de acuerdo con las condiciones establecidas en la licencia.
+
+Consulta el archivo [LICENSE](LICENSE) para conocer los términos completos.
+
+Los modelos de inteligencia artificial y las dependencias de terceros conservan sus respectivas licencias.
+
+---
+
+<div align="center">
+
+## ◈ N E X U S  AI
+
+```text
+░▒▓██████████████████████████████▓▒░
+
+       INTELLIGENCE WITHOUT LIMITS
+         TECHNOLOGY WITH PURPOSE
+
+░▒▓██████████████████████████████▓▒░
+```
+
+**YOUR INTELLIGENCE. YOUR CONTROL. YOUR FUTURE.**
+
+![Open Source](https://img.shields.io/badge/OPEN_SOURCE-MIT-62f5e3?style=for-the-badge)
+![Local First](https://img.shields.io/badge/LOCAL-FIRST-111827?style=for-the-badge)
+![Made in Peru](https://img.shields.io/badge/MADE_IN-PERU-D91023?style=for-the-badge)
+
+[![Stars](https://img.shields.io/github/stars/AlexArlyVentura10/NEXUS-AI?style=for-the-badge&color=62f5e3)](https://github.com/AlexArlyVentura10/NEXUS-AI/stargazers)
+[![Forks](https://img.shields.io/github/forks/AlexArlyVentura10/NEXUS-AI?style=for-the-badge&color=62f5e3)](https://github.com/AlexArlyVentura10/NEXUS-AI/forks)
+
+`NEXUS CORE // END OF TRANSMISSION`
 
 </div>
