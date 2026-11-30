@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<img src="assets/nexus-banner.png" alt="NEXUS AI — Neural Intelligence System" width="100%" />
+<img src="assets/nexus-banner.png" width="100%" />
 
 # ◈ N E X U S  AI
 
